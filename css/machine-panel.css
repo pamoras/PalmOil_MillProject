@@ -1,0 +1,86 @@
+/* ===== Kolom kanan: panel detail mesin + ringkasan operasional ===== */
+.ops__sections { display: flex; flex-direction: column; gap: 12px; }
+
+.machine-panel {
+  padding: 14px 16px 12px;
+  background: var(--c-surface);
+  -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
+  border: 1px solid var(--c-line-strong);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-panel);
+}
+.mp-empty h2 { font-family: var(--font-display); font-size: 17px; font-weight: 600; margin-bottom: 6px; }
+.mp-empty p { color: var(--c-muted); font-size: 13px; }
+
+.mp-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 2px; }
+.mp-station { font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--c-emerald-hi); }
+.mp-close {
+  width: 28px; height: 28px; line-height: 1; font-size: 20px; color: var(--c-muted);
+  border: 1px solid var(--c-line); border-radius: 7px;
+}
+.mp-close:hover { color: var(--c-text); border-color: var(--c-line-strong); }
+
+.mp-id { font-family: var(--font-display); font-size: 24px; font-weight: 700; letter-spacing: 0.02em; word-break: break-all; line-height: 1.15; }
+.mp-name { color: var(--c-muted); margin-bottom: 8px; }
+
+.mp-status { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.mp-status small { color: var(--c-muted); font-size: 12px; }
+.pill {
+  display: inline-block; padding: 2px 11px;
+  font-family: var(--font-display); font-size: 14px; font-weight: 700; letter-spacing: 0.07em;
+  border-radius: 999px; border: 1px solid transparent;
+}
+.pill--run  { color: #04130d; background: var(--c-emerald); }
+.pill--stop { color: #fff; background: #c4493d; }
+.pill--idle { color: #231a00; background: var(--c-amber); }
+
+.mp-metrics { margin-bottom: 12px; }
+.mp-metrics > div { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-top: 1px solid var(--c-line); }
+.mp-metrics dt { color: var(--c-muted); }
+.mp-metrics dd { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+
+.mp-actions { display: flex; gap: 8px; margin-bottom: 12px; }
+.mp-btn {
+  flex: 1; padding: 8px 10px; font-size: 13px; font-weight: 600; color: #04130d;
+  background: var(--c-emerald); border-radius: var(--radius-ctl);
+}
+.mp-btn:hover { background: var(--c-emerald-hi); }
+.mp-btn--ghost { color: var(--c-text); background: var(--c-raise); border: 1px solid var(--c-line-strong); }
+.mp-btn--ghost:hover { background: rgba(52, 211, 153, 0.18); }
+
+.machine-panel h3 { font-family: var(--font-display); font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+.mp-desc { color: var(--c-muted); font-size: 13px; margin-bottom: 6px; }
+.mp-specs { margin-bottom: 8px; }
+.mp-specs li { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; font-size: 12.5px; border-top: 1px dashed var(--c-line); }
+.mp-specs span { color: var(--c-dim); }
+.mp-specs b { font-weight: 500; text-align: right; }
+.mp-note { font-size: 11.5px; color: var(--c-amber); }
+
+/* ===== Tooltip hover ===== */
+.machine-tooltip {
+  position: absolute; left: 0; top: 0; z-index: 6;
+  display: flex; flex-direction: column; gap: 1px;
+  padding: 6px 10px; max-width: 260px;
+  pointer-events: none;
+  background: rgba(8, 16, 12, 0.94);
+  border: 1px solid var(--c-line-strong);
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  will-change: transform;
+}
+.machine-tooltip strong { font-family: var(--font-display); font-size: 15px; letter-spacing: 0.02em; }
+.machine-tooltip span { font-size: 12px; color: var(--c-muted); }
+.machine-tooltip em { margin-top: 2px; font-style: normal; font-size: 11.5px; font-weight: 600; }
+.machine-tooltip em.pill--run { color: var(--c-emerald-hi); background: none; }
+.machine-tooltip em.pill--stop { color: #ff8b7e; background: none; }
+.machine-tooltip em.pill--idle { color: var(--c-amber); background: none; }
+
+/* ===== Kontrol kecepatan ===== */
+.speed-select {
+  padding: 5px 8px; font: inherit; font-size: 12.5px; color: var(--c-text);
+  background: rgba(10, 18, 14, 0.85);
+  border: 1px solid var(--c-line-strong); border-radius: 8px; cursor: pointer;
+}
+.speed-select option { background: #0f1a15; color: var(--c-text); }
+.machine-select.is-hint { animation: hint 0.7s ease-in-out 2; }
+@keyframes hint { 50% { box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.45); } }

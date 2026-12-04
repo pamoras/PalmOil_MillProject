@@ -1,0 +1,92 @@
+/* Layar sangat lebar: 6 KPI dalam satu baris */
+@media (min-width: 1560px) {
+  .kpi-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+
+/* Laptop kecil / tablet landscape: sidebar jadi ikon, panel operasional pindah ke bawah */
+@media (max-width: 1180px) {
+  :root { --sidebar-w: 72px; }
+
+  .brand { justify-content: center; padding: 0; }
+  .brand__text, .nav__label, .sidebar__foot p { display: none; }
+  .nav__item { justify-content: center; padding: 12px 0; }
+  .sidebar__foot { align-items: center; padding: 12px 6px; }
+  .demo-badge--small { padding: 4px; font-size: 0; gap: 0; }
+
+  .workspace { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .viewport { height: 62vh; min-height: 420px; }
+  .ops { overflow: visible; }
+  .ops__sections { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+
+  .content[data-mode="factory"] .viewport { height: auto; flex: 1; }
+  .content[data-mode="factory"] .workspace { flex: 1; }
+}
+
+/* Tablet portrait: panel operasional 1 kolom lebih longgar */
+@media (max-width: 900px) {
+  .ops__sections { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .topbar { padding: 0 16px; }
+  .content { padding: 16px; }
+}
+
+/* Ponsel: sidebar menjadi drawer */
+@media (max-width: 760px) {
+  .app { grid-template-columns: minmax(0, 1fr); }
+
+  .sidebar {
+    position: fixed; inset: 0 auto 0 0; z-index: 30;
+    width: min(280px, 84vw);
+    transform: translateX(-100%);
+    transition: transform 0.22s ease;
+  }
+  .brand { justify-content: flex-start; padding: 0 18px; }
+  .brand__text, .nav__label, .sidebar__foot p { display: block; }
+  .nav__item { justify-content: flex-start; padding: 10px 12px 10px 14px; }
+  .sidebar__foot { align-items: flex-start; padding: 14px 18px 18px; }
+  .demo-badge--small { padding: 3px 10px; font-size: 12px; gap: 8px; }
+  .sidebar__close { display: grid; }
+
+  .scrim {
+    display: block; position: fixed; inset: 0; z-index: 20;
+    background: rgba(0, 0, 0, 0.6);
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.22s ease;
+  }
+  body.nav-open .sidebar { transform: none; }
+  body.nav-open .scrim { opacity: 1; pointer-events: auto; }
+
+  .topbar__menu { display: grid; }
+  .topbar__title p { display: none; }
+  .topbar__title h1 { font-size: 20px; }
+  .topbar__right { gap: 10px; }
+  .demo-badge { padding: 4px 10px; font-size: 12px; }
+  .clock__time { font-size: 20px; }
+  .clock__time small, .clock__date { display: none; }
+
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpi__value { font-size: 28px; }
+  .viewport { height: 58vh; min-height: 360px; }
+  .viewport__hint { display: none; }
+  .viewport__hud { bottom: 14px; gap: 12px; }
+  .ops__sections { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 400px) {
+  .kpi-grid { grid-template-columns: minmax(0, 1fr); }
+  .topbar__right { gap: 8px; }
+  .clock__time { font-size: 17px; }
+}
+
+/* Kontrol kamera & label pada layar kecil */
+@media (max-width: 760px) {
+  .viewport__views { left: 14px; right: 14px; bottom: 14px; justify-content: center; }
+  .seg-btn { flex: 1; padding: 8px 6px; }
+  .viewport__hud { display: none; }
+  .viewport__tools { right: 14px; }
+  .zone-label__pill { font-size: 12px; padding: 2px 8px; }
+}
+
+@media (max-width: 760px) {
+  .machine-select { max-width: 150px; font-size: 12px; }
+  .viewport__bar { flex-wrap: wrap; }
+}

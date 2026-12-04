@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c100e">
+  <title>Dashboard Interaktif PKS Digital</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/scene-ui.css">
+  <link rel="stylesheet" href="css/machine-panel.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- Three.js dimuat dari CDN (versi dikunci). Untuk offline, lihat README.md. -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <noscript>Aplikasi ini membutuhkan JavaScript.</noscript>
+
+  <div class="app">
+    <!-- ============ SIDEBAR ============ -->
+    <aside class="sidebar" id="sidebar" aria-label="Navigasi utama">
+      <div class="brand">
+        <span class="brand__mark"><svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#i-logo"/></svg></span>
+        <div class="brand__text">
+          <strong>Palm Oil Mill</strong>
+          <span>Dashboard Digital</span>
+        </div>
+        <button class="icon-btn sidebar__close" id="nav-close" type="button" aria-label="Tutup menu">
+          <svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#i-close"/></svg>
+        </button>
+      </div>
+
+      <nav class="nav" id="nav-list">
+        <ul>
+          <li><a class="nav__item" href="#overview" data-view="overview" title="Overview"><svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#i-overview"/></svg><span class="nav__label">Overview</span></a></li>
+          <li><a class="nav__item" href="#factory" data-view="factory" title="3D Factory View"><svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#i-factory"/></svg><span class="nav__label">3D Factory View</span></a></li>
+          <li><a class="nav__item" href="#production" data-view="production" title="Production Monitoring"><svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#i-production"/></svg><span class="nav__label">Production Monitoring</span></a></li>
+          <li><a class="nav__item" href="#machines" data-view="machines" title="Machine Monitoring"><svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#i-machines"/></svg><span class="nav__label">Machine Monitoring</span></a></li>
+          <li><a class="nav__item" href="#quality" data-view="quality" title="Quality Control"><svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#i-quality"/></svg><span class="nav__label">Quality Control</span></a></li>
+          <li><a class="nav__item" href="#storage" data-view="storage" title="Storage Monitoring"><svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#i-storage"/></svg><span class="nav__label">Storage Monitoring</span></a></li>
+          <li><a class="nav__item" href="#reports" data-view="reports" title="Reports"><svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#i-reports"/></svg><span class="nav__label">Reports</span></a></li>
+          <li><a class="nav__item" href="#settings" data-view="settings" title="Settings"><svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#i-settings"/></svg><span class="nav__label">Settings</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar__foot">
+        <span class="demo-badge demo-badge--small"><span class="demo-badge__dot"></span>PROD MODE</span>
+        <p>Tahap 4 &middot; Animasi<br>v0.4.0</p>
+      </div>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+
+    <!-- ============ MAIN ============ -->
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn topbar__menu" id="nav-open" type="button" aria-label="Buka menu" aria-controls="sidebar">
+          <svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#i-menu"/></svg>
+        </button>
+
+        <div class="topbar__title">
+          <h1 id="page-title">Overview</h1>
+          <p id="page-subtitle">Ringkasan produksi dan kondisi pabrik hari ini</p>
+        </div>
+
+        <div class="topbar__right">
+          <span class="demo-badge" title="Data pada aplikasi ini adalah simulasi, bukan data dari sistem pabrik.">
+            <span class="demo-badge__dot"></span>PROD MODE
+          </span>
+          <div class="clock" aria-label="Waktu dan tanggal">
+            <div class="clock__time"><span id="clock-time">--:--:--</span><small id="clock-zone"></small></div>
+            <div class="clock__date" id="clock-date">&nbsp;</div>
+          </div>
+        </div>
+      </header>
+
+      <main class="content" id="content" data-mode="overview">
+        <!-- KPI produksi (dibuat oleh js/ui/kpiPanel.js) -->
+        <section class="kpi-grid" id="kpi-grid" aria-label="KPI produksi"></section>
+
+        <section class="workspace" id="workspace">
+          <!-- Viewport Three.js -->
+          <div class="viewport" id="viewport">
+            <div class="viewport__host" id="three-host"></div>
+
+            <div class="viewport__corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+            <div class="viewport__bar">
+              <div>
+                <h2>3D Factory View</h2>
+                <p>1 unit = 1 m &middot; grid 5 m</p>
+              </div>
+              <div class="viewport__bar-right">
+                <select class="speed-select" data-action="speed" aria-label="Kecepatan animasi">
+                  <option value="0.5">0.5&times;</option>
+                  <option value="1" selected>1&times;</option>
+                  <option value="2">2&times;</option>
+                  <option value="4">4&times;</option>
+                </select>
+                <select class="machine-select" data-action="focus" aria-label="Fokus ke mesin">
+                  <option value="">Fokus ke mesin&hellip;</option>
+                </select>
+                <span class="tag">Simulasi</span>
+              </div>
+            </div>
+
+            <div class="viewport__views" role="toolbar" aria-label="Pilihan tampilan kamera">
+              <button class="seg-btn" type="button" data-action="view-iso" aria-pressed="true">Isometric</button>
+              <button class="seg-btn" type="button" data-action="view-top" aria-pressed="false">Top</button>
+              <button class="seg-btn" type="button" data-action="view-front" aria-pressed="false">Front</button>
+              <button class="seg-btn seg-btn--reset" type="button" data-action="reset" title="Kembalikan kamera dan tampilan ke bawaan">Reset</button>
+            </div>
+
+            <div class="viewport__tools" role="toolbar" aria-label="Opsi tampilan">
+              <button class="tool-btn" type="button" data-action="zoom-in" title="Zoom in" aria-label="Zoom in"><svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#i-zoomin"/></svg></button>
+              <button class="tool-btn" type="button" data-action="zoom-out" title="Zoom out" aria-label="Zoom out"><svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#i-zoomout"/></svg></button>
+              <button class="tool-btn" type="button" data-action="focus-selected" title="Fokus ke mesin terpilih" aria-label="Fokus objek"><svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#i-target"/></svg></button>
+              <button class="tool-btn" type="button" data-action="labels" title="Tampilkan atau sembunyikan label area" aria-label="Label area" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#i-label"/></svg></button>
+              <button class="tool-btn" type="button" data-action="roof" title="Tampilkan atau sembunyikan atap" aria-label="Atap" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#i-roof"/></svg></button>
+              <button class="tool-btn" type="button" data-action="grid" title="Tampilkan atau sembunyikan grid" aria-label="Grid" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#i-grid"/></svg></button>
+              <button class="tool-btn" type="button" data-action="machine-ids" title="Tampilkan atau sembunyikan ID mesin" aria-label="ID mesin" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#i-id"/></svg></button>
+              <button class="tool-btn" type="button" data-action="anim" title="Jeda animasi" aria-label="Jeda atau jalankan animasi" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#i-play"/></svg></button>
+              <button class="tool-btn" type="button" data-action="rotate" title="Putar otomatis" aria-label="Putar otomatis" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#i-rotate"/></svg></button>
+              <button class="tool-btn" type="button" data-action="fullscreen" title="Layar penuh" aria-label="Layar penuh" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#i-expand"/></svg></button>
+            </div>
+
+            <dl class="viewport__hud" aria-label="Info kamera">
+              <div><dt>FPS</dt><dd data-hud="fps">--</dd></div>
+              <div><dt>Azimut</dt><dd data-hud="azimuth">--</dd></div>
+              <div><dt>Elevasi</dt><dd data-hud="elevation">--</dd></div>
+              <div><dt>Jarak</dt><dd data-hud="distance">--</dd></div>
+            </dl>
+
+            <p class="viewport__hint">Seret: putar &middot; scroll: zoom &middot; klik kanan: geser &middot; klik mesin: detail</p>
+
+            <div class="machine-tooltip" id="machine-tooltip" role="tooltip" hidden></div>
+
+            <div class="viewport__status" id="viewport-status" role="status">Membangun model pabrik 3D&hellip;</div>
+          </div>
+
+          <!-- Panel informasi operasional (dibuat oleh js/ui/opsPanel.js) -->
+          <aside class="ops" id="ops-panel" aria-label="Detail mesin dan informasi operasional">
+            <section class="machine-panel" id="machine-panel" aria-live="polite"></section>
+            <div class="ops__sections" id="ops-sections"></div>
+          </aside>
+        </section>
+
+        <!-- Placeholder untuk modul yang dikerjakan di tahap berikutnya -->
+        <section class="placeholder" id="placeholder" hidden>
+          <span class="placeholder__icon"><svg class="icon" aria-hidden="true" id="placeholder-icon"><use href="assets/icons/icons.svg#i-overview"/></svg></span>
+          <h2 id="placeholder-title">Modul</h2>
+          <p id="placeholder-text">Modul ini dikerjakan pada tahap berikutnya.</p>
+          <a class="btn" href="#overview">Kembali ke Overview</a>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

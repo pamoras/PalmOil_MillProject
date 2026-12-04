@@ -1,0 +1,85 @@
+/* ===== Kontrol kamera (segmented) ===== */
+.viewport__views {
+  position: absolute; right: 22px; bottom: 16px;
+  display: flex; padding: 3px; gap: 2px;
+  background: rgba(10, 18, 14, 0.82);
+  border: 1px solid var(--c-line-strong);
+  border-radius: 10px;
+}
+.seg-btn {
+  padding: 6px 12px;
+  font-size: 12.5px; font-weight: 500; color: var(--c-muted);
+  border-radius: 7px;
+  transition: color 0.15s, background-color 0.15s;
+}
+.seg-btn:hover { color: var(--c-text); }
+.seg-btn[aria-pressed="true"] { color: #04130d; background: var(--c-emerald); font-weight: 600; }
+.seg-btn--reset { margin-left: 4px; color: var(--c-emerald-hi); border-left: 1px solid var(--c-line); border-radius: 0 7px 7px 0; }
+
+/* ===== Label area 3D ===== */
+.label-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+
+.zone-label {
+  position: relative;
+  padding-bottom: 20px;
+  pointer-events: none; user-select: none;
+  white-space: nowrap;
+}
+.zone-label::after {            /* garis penunjuk */
+  content: ""; position: absolute; left: 50%; bottom: 3px;
+  width: 1px; height: 17px; background: var(--c-emerald-hi); opacity: 0.8;
+}
+.zone-label::before {           /* titik anchor */
+  content: ""; position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--c-emerald-hi); box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.25);
+}
+.zone-label__pill {
+  display: inline-block;
+  padding: 3px 10px;
+  font-family: var(--font-display); font-size: 13.5px; font-weight: 600; letter-spacing: 0.02em;
+  color: var(--c-text);
+  background: rgba(8, 16, 12, 0.82);
+  border: 1px solid var(--c-line-strong);
+  border-radius: 6px;
+}
+.zone-label--road .zone-label__pill {
+  font-size: 12px; font-weight: 500; color: var(--c-muted);
+  border-color: var(--c-line);
+}
+.zone-label--road::after { background: var(--c-dim); }
+.zone-label--road::before { background: var(--c-dim); box-shadow: none; }
+
+/* ===== Label ID mesin ===== */
+.zone-label--machine { padding-bottom: 14px; }
+.zone-label--machine::after { height: 11px; background: #f5b73d; opacity: 0.9; }
+.zone-label--machine::before { width: 5px; height: 5px; background: #f5b73d; box-shadow: 0 0 0 2px rgba(245, 183, 61, 0.25); }
+.zone-label--machine .zone-label__pill {
+  padding: 1px 7px;
+  font-family: var(--font-body); font-size: 10.5px; font-weight: 500; letter-spacing: 0.03em;
+  color: #f7d58a;
+  background: rgba(14, 11, 4, 0.82);
+  border-color: rgba(245, 183, 61, 0.45);
+  border-radius: 4px;
+}
+
+/* ===== Pemilih mesin (fokus kamera) ===== */
+.viewport__bar-right { display: flex; align-items: center; gap: 10px; pointer-events: auto; }
+.machine-select {
+  max-width: 230px;
+  padding: 5px 10px;
+  font: inherit; font-size: 12.5px; color: var(--c-text);
+  background: rgba(10, 18, 14, 0.85);
+  border: 1px solid var(--c-line-strong);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.machine-select:focus-visible { outline: 2px solid var(--c-emerald-hi); outline-offset: 2px; }
+.machine-select option, .machine-select optgroup { background: #0f1a15; color: var(--c-text); }
+
+/* Toolbar dengan banyak tombol: lanjut ke kolom berikutnya bila tinggi tidak cukup */
+.viewport__tools {
+  max-height: calc(100% - 150px);
+  flex-wrap: wrap-reverse;
+  align-content: flex-start;
+}

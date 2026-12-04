@@ -1,0 +1,37 @@
+/* Design tokens: dark industrial, charcoal + emerald */
+:root {
+  --c-bg: #0c100e;
+  --c-bg-2: #121815;
+  --c-surface: rgba(17, 30, 24, 0.72);
+  --c-surface-solid: #13201b;
+  --c-raise: rgba(30, 54, 44, 0.55);
+
+  --c-line: rgba(52, 211, 153, 0.14);
+  --c-line-strong: rgba(52, 211, 153, 0.34);
+
+  --c-green-900: #052e22;
+  --c-green-800: #065f46;
+  --c-emerald: #10b981;
+  --c-emerald-hi: #34d399;
+
+  --c-text: #e7f0ea;
+  --c-muted: #8da699;
+  --c-dim: #5f7a6c;
+
+  --c-amber: #f5b73d;
+  --c-red: #ef6a5b;
+  --c-steel: #7fa6bd;
+
+  --font-display: "Barlow Semi Condensed", "Arial Narrow", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  --radius-panel: 10px;
+  --radius-ctl: 8px;
+
+  --sidebar-w: 252px;
+  --topbar-h: 66px;
+  --ops-w: 332px;
+
+  --blur: blur(14px);
+  --shadow-panel: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
